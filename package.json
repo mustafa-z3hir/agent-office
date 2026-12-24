@@ -1,0 +1,9 @@
+{
+  "name": "antigravity-agent-office",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Live Pixel Art Office visualizer for Antigravity agents and subagents",
+  "scripts": {
+    "start": "node server.mjs"
+  }
+}

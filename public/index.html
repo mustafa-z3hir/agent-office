@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Antigravity Agent HQ — Canlı Pixel Ofis</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top HUD Bar -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-dot" id="liveDot"></span>
+        <span class="brand-title">AGENT HQ</span>
+        <span class="brand-sub">Canlı Pixel Ofis</span>
+        <span class="connection-badge" id="connectionBadge">Bağlanıyor...</span>
+      </div>
+
+      <div class="controls">
+        <div class="segmented" id="modeSwitch" title="Görüntüleme Modu">
+          <button data-mode="hybrid" class="active">Hibrit</button>
+          <button data-mode="live">Sadece Canlı</button>
+          <button data-mode="demo">Demo</button>
+        </div>
+
+        <button class="btn" id="btnSpawn" title="Test amaçlı yeni bir alt ajan ekle">+ Alt Ajan</button>
+        <button class="btn btn-amber" id="btnAllIdle" title="Demo ajanları boşa çıkarıp mola aktivitelerini izle">☕ Mola Verdir</button>
+        <button class="btn btn-emerald" id="btnAllWork" title="Demo ajanları göreve gönder">⚡ Göreve Gönder</button>
+        <button class="btn btn-icon" id="btnSky" title="Gündüz / Gün Batımı / Gece değiştir">🌙 Gece</button>
+        <button class="btn btn-icon" id="btnTogglePanel" title="Yan paneli aç/kapat">📋 Panel</button>
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="main-area">
+      <section class="stage-wrap">
+        <canvas id="officeCanvas"></canvas>
+
+        <!-- Bottom Legend Overlay -->
+        <div class="stage-footer">
+          <div class="legend">
+            <span><i class="dot dot-code"></i> Kodlama</span>
+            <span><i class="dot dot-server"></i> Terminal/Sunucu</span>
+            <span><i class="dot dot-lib"></i> Araştırma</span>
+            <span><i class="dot dot-plan"></i> Planlama</span>
+            <span><i class="dot dot-idle"></i> Boşta (Kahve / Arcade / Uyku / Kedi)</span>
+          </div>
+          <div class="stats-pill" id="statsPill">0 Ajan • 0 Çalışıyor • 0 Boşta</div>
+        </div>
+
+        <!-- Agent Inspector Card (on click) -->
+        <aside class="inspector hidden" id="inspector">
+          <div class="inspector-head">
+            <div>
+              <div class="inspector-name" id="inspName">Ajan</div>
+              <div class="inspector-role" id="inspRole">Rol</div>
+            </div>
+            <button class="close-btn" id="inspClose">✕</button>
+          </div>
+          <div class="inspector-status" id="inspStatus">Durum</div>
+          <div class="inspector-grid">
+            <div><span>Model</span><strong id="inspModel">-</strong></div>
+            <div><span>Bölge</span><strong id="inspZone">-</strong></div>
+            <div><span>Token</span><strong id="inspTokens">-</strong></div>
+            <div><span>Kaynak</span><strong id="inspSource">-</strong></div>
+          </div>
+          <div class="inspector-goal" id="inspGoal"></div>
+          <div class="inspector-tools-title">Son Araçlar / Olaylar</div>
+          <ul class="inspector-tools" id="inspTools"></ul>
+          <div class="inspector-actions" id="inspActions"></div>
+        </aside>
+      </section>
+
+      <!-- Collapsible Right Sidebar -->
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-section">
+          <div class="section-header">
+            <h3>Aktif Ajanlar</h3>
+            <span class="count-pill" id="agentCount">0</span>
+          </div>
+          <div class="agent-list" id="agentList"></div>
+        </div>
+
+        <div class="sidebar-section feed-section">
+          <div class="section-header">
+            <h3>Canlı Akış</h3>
+            <span class="mini-hint">Anlık</span>
+          </div>
+          <div class="activity-feed" id="activityFeed"></div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script src="/office-map.js"></script>
+  <script src="/sprites.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
