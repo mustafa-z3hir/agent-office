@@ -684,8 +684,15 @@
     setTimeout(resizeCanvas, 220);
   };
 
-  // Connect to Live Antigravity SSE stream
+  // Connect to Live Antigravity SSE stream (or auto-demo on static GitHub Pages)
   function connectSSE() {
+    if (location.hostname.endsWith('github.io') || location.protocol === 'file:') {
+      mode = 'demo';
+      liveDot.classList.remove('offline');
+      connectionBadge.textContent = 'Demo Simülasyon Modu (4 Ajan)';
+      syncAgentsWithMode();
+      return;
+    }
     const es = new EventSource('/api/events');
     es.onopen = () => {
       liveDot.classList.remove('offline');
